@@ -1,4 +1,3 @@
-import { Card, CardBody, CardFooter, CardHeader, Divider, Link } from '@heroui/react';
 import { Octokit } from 'octokit';
 import React, { useEffect, useState } from 'react';
 
@@ -49,22 +48,22 @@ export const Projects = () => {
 
       <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mx-48">
         {gitRepos.map((repo, index) => (
-          <Card
+          <div
             key={index}
             className="flex flex-col items-center justify-center p-4 bg-gray-800 hover:bg-gray-700 transition rounded-lg shadow-lg"
           >
-            <CardHeader className="text-lg font-semibold text-purple-400 h-2/5">{repo.name}</CardHeader>
-            <Divider />
-            <CardBody>
+            <div className="text-lg font-semibold text-purple-400 h-2/5 text-center">{repo.name}</div>
+            <hr className="w-full border-gray-600 my-2" />
+            <div className="w-full text-center">
               <p className="text-xs italic h-2/5">{repo.description ?? "No Description"}</p>
-            </CardBody>
-            <Divider />
-            <CardFooter>
-              <Link href={repo.html_url} isExternal showAnchorIcon target="_blank" className="text-xs italic text-blue-400 hover:underline">
+            </div>
+            <hr className="w-full border-gray-600 my-2" />
+            <div className="w-full text-center">
+              <a href={repo.html_url} target="_blank" rel="noreferrer" className="text-xs italic text-blue-400 hover:underline">
                 Visit source code on GitHub
-              </Link>
-            </CardFooter>
-          </Card>
+              </a>
+            </div>
+          </div>
         ))}
       </div>
     </section>

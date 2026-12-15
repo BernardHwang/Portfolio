@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { Card, CardBody } from "@heroui/react"; // Importing Hero UI Card
 import { CgCPlusPlus } from "react-icons/cg";
 import {
   DiJavascript1,
@@ -18,8 +17,7 @@ import {
   SiPostgresql,
 } from "react-icons/si";
 import { ImPointRight } from "react-icons/im";
-import GitHubCalendar from "react-github-calendar";
-
+import { GitHubCalendar } from "react-github-calendar";
 const techIcons = [
   { icon: <CgCPlusPlus />, name: "C++" },
   { icon: <DiJavascript1 />, name: "JavaScript" },
@@ -42,8 +40,8 @@ const Description = () => {
   return (
     <section className="flex flex-col items-center justify-center bg-gray-900 text-white">
       <h2 className="text-4xl font-bold mb-6">Know About Me</h2>
-      <Card className="p-6 bg-gray-800 text-white rounded-xl shadow-lg w-3/4 mx-auto">
-        <CardBody>
+      <div className="p-6 bg-gray-800 text-white rounded-xl shadow-lg w-3/4 mx-auto">
+        <div>
           <p className="text-justify text-lg">
             Hi Everyone, I am{" "}
             <span className="text-purple-400 font-semibold">Bernard Hwang</span>{" "}
@@ -71,8 +69,8 @@ const Description = () => {
           <footer className="mt-2 text-center text-gray-400 text-lg">
             — T.S. Eliot
           </footer>
-        </CardBody>
-      </Card>
+        </div>
+      </div>
     </section>
   );
 };
@@ -84,13 +82,13 @@ const Techstack = () => {
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
         {techIcons.map((tech, index) => (
-          <Card
+          <div
             key={index}
             className="flex flex-col items-center justify-center p-4 bg-gray-800 hover:bg-gray-700 transition rounded-lg shadow-lg"
           >
             <span className="text-5xl">{tech.icon}</span>
             <p className="mt-2 text-lg font-semibold">{tech.name}</p>
-          </Card>
+          </div>
         ))}
       </div>
     </section>
